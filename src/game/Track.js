@@ -3,7 +3,7 @@ import * as THREE from 'three';
 const NUM_CONTROL_POINTS = 10;
 const TRACK_RADIUS = 110;
 const AMPLITUDE = 40;
-export const TRACK_HALF_WIDTH = 6;
+export const TRACK_HALF_WIDTH = 8;
 
 export class Track {
   constructor() {

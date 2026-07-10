@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 
-const ROAD_WIDTH = 12;
+const ROAD_WIDTH = 16;
 const ROAD_SEGMENTS = 100;
 const CURB_SPACING = 2.5;
 const CURB_SIZE = 0.6;
@@ -98,11 +98,11 @@ export class TrackMesh {
     const { pos, normal } = this.track.getTrackPoint(0);
 
     const mat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-    for (let i = -5; i <= 5; i++) {
+    for (let i = -7; i <= 7; i++) {
       if (i === 0) continue;
       const geo = new THREE.PlaneGeometry(0.4, 0.8);
       const strip = new THREE.Mesh(geo, mat);
-      const offset = normal.clone().multiplyScalar(i * 0.5);
+      const offset = normal.clone().multiplyScalar(i * 1.0);
       strip.position.copy(pos).add(offset);
       strip.position.y = 0.02;
       strip.lookAt(pos.x + normal.x, 0, pos.z + normal.z);
