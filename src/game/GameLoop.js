@@ -24,15 +24,21 @@ export class GameLoop {
     this.playerCar = new PlayerCar();
     const startPt = this.track.getTrackPoint(-0.02);
     const startAngle = Math.atan2(startPt.tangent.z, startPt.tangent.x);
-    const playerPos = this.track.getPositionAlongTrack(-0.02, 0);
+    const playerPos = this.track.getPositionAlongTrack(-0.025, 0);
     this.playerCar.setPosition(playerPos.x, 0, playerPos.z, startAngle);
     CarAppearance.create(this.playerCar, 0);
 
     this.aiCars = [];
+    const grid = [
+      { t: -0.025, lat: -1.8 },
+      { t: -0.025, lat:  1.8 },
+      { t: -0.015, lat: -1.2 },
+      { t: -0.015, lat:  1.2 },
+    ];
     for (let i = 0; i < 4; i++) {
       const ai = new AICar(this.track, i);
-      const lateralOffset = (i - 1) * 1.5;
-      const pos = this.track.getPositionAlongTrack(-0.02 - (i + 1) * 0.003, lateralOffset);
+      const { t, lat } = grid[i];
+      const pos = this.track.getPositionAlongTrack(t, lat);
       ai.setPosition(pos.x, 0, pos.z, startAngle);
       CarAppearance.create(ai, i + 1);
       this.aiCars.push(ai);
