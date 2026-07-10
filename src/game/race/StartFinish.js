@@ -15,8 +15,8 @@ export class StartFinish {
     this.lineTangent = pt.tangent.clone();
   }
 
-  registerCar(carId) {
-    this.prevT.set(carId, 0);
+  registerCar(carId, initialProgress = 0) {
+    this.prevT.set(carId, initialProgress);
     this.laps.set(carId, 0);
     this.crossed.set(carId, false);
   }

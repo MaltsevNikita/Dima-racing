@@ -14,7 +14,7 @@ export class HUD {
 
     const total = raceManager.totalLaps;
     const laps = raceManager.getPlayerLaps();
-    this.lapCounterEl.textContent = `Lap ${Math.min(laps + 1, total)}/${total}`;
+    this.lapCounterEl.textContent = `Lap ${Math.min(laps, total)}/${total}`;
 
     this._updatePositions(raceManager);
     this._checkMessages(raceManager);

@@ -13,7 +13,8 @@ export class RaceManager {
     this.winner = null;
 
     for (const car of cars) {
-      this.startFinish.registerCar(car.id);
+      const progress = this.track.getClosestProgress(car.position);
+      this.startFinish.registerCar(car.id, progress);
     }
   }
 

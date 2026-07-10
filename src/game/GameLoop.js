@@ -22,20 +22,18 @@ export class GameLoop {
     this.trees = new Trees(scene, this.track);
 
     this.playerCar = new PlayerCar();
-    const startPt = this.track.getTrackPoint(0);
+    const startPt = this.track.getTrackPoint(-0.02);
     const startAngle = Math.atan2(startPt.tangent.z, startPt.tangent.x);
-    const playerPos = this.track.getPositionAlongTrack(0, 1.5);
+    const playerPos = this.track.getPositionAlongTrack(-0.02, 0);
     this.playerCar.setPosition(playerPos.x, 0, playerPos.z, startAngle);
     CarAppearance.create(this.playerCar, 0);
 
     this.aiCars = [];
     for (let i = 0; i < 4; i++) {
       const ai = new AICar(this.track, i);
-      const lateralOffset = (i - 1) * 1.2;
-      const pos = this.track.getPositionAlongTrack(0, lateralOffset);
-      const distBehind = -(i + 1) * 2.5;
-      const behindPt = this.track.getTrackPoint(0.01);
-      ai.setPosition(pos.x + behindPt.tangent.x * distBehind, 0, pos.z + behindPt.tangent.z * distBehind, startAngle);
+      const lateralOffset = (i - 1) * 1.5;
+      const pos = this.track.getPositionAlongTrack(-0.02 - (i + 1) * 0.003, lateralOffset);
+      ai.setPosition(pos.x, 0, pos.z, startAngle);
       CarAppearance.create(ai, i + 1);
       this.aiCars.push(ai);
     }
@@ -91,7 +89,7 @@ export class GameLoop {
   _update(dt) {
     const raceFinished = this.raceManager.isRaceFinished();
 
-    if (!raceFinished) {
+    if (this.raceStarted && !raceFinished) {
       for (let i = 0; i < this.cars.length; i++) {
         const car = this.cars[i];
         car.update(dt);
@@ -107,9 +105,7 @@ export class GameLoop {
           break;
         }
       }
-    }
 
-    if (this.raceStarted) {
       this.raceManager.update(dt);
     }
 
