@@ -140,6 +140,8 @@ export class GameLoop {
   _resumeFromLearn() {
     this.learningPaused = false;
     this._learnTimer = 0;
+    document.getElementById('controls-hint').textContent = '↑↓← →  |  коснитесь экрана';
+    this.hud.update(this.raceManager);
   }
 
   _update(dt) {
