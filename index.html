@@ -8,13 +8,14 @@
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html, body { width: 100%; height: 100%; overflow: hidden; }
     body { background: #000; font-family: 'Segoe UI', Arial, sans-serif; }
-    canvas { display: block; position: fixed; top: 0; left: 0; width: 100%; height: 100%; }
+    canvas { display: block; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
 
     #hud {
       position: absolute;
       top: 0; left: 0; width: 100%; height: 100%;
       pointer-events: none;
       color: #fff;
+      z-index: 3;
     }
 
     #timer {
