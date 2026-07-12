@@ -9,6 +9,7 @@ import { CarAppearance } from '../render/CarAppearance.js';
 import { HUD } from '../render/HUD.js';
 import { Fireworks } from '../render/Fireworks.js';
 import { Trees } from '../render/Trees.js';
+import { LearnPopup } from '../render/LearnPopup.js';
 
 export class GameLoop {
   constructor(container, totalLaps = 5) {
@@ -53,11 +54,14 @@ export class GameLoop {
     this.raceManager = new RaceManager(this.track, this.cars, totalLaps);
     this.hud = new HUD();
     this.fireworks = new Fireworks(scene);
+    this.learnPopup = new LearnPopup(() => this._resumeFromLearn());
 
     this.lastTime = performance.now();
     this.running = true;
     this.raceStarted = false;
     this.fireworksStarted = false;
+    this.learningPaused = false;
+    this._learnTimer = 0;
 
     this._lastConstrained = new Array(this.cars.length).fill(false);
 
@@ -67,9 +71,11 @@ export class GameLoop {
 
   _bindTouchControls() {
     const touchEl = document.getElementById('touch-controls');
+    const hintEl = document.getElementById('controls-hint');
     const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
     if (isTouchDevice) {
       touchEl.classList.add('active');
+      hintEl.textContent = 'касайтесь экрана';
     }
 
     const btnMap = {
@@ -131,10 +137,23 @@ export class GameLoop {
     requestAnimationFrame(() => this._loop());
   }
 
+  _resumeFromLearn() {
+    this.learningPaused = false;
+    this._learnTimer = 0;
+  }
+
   _update(dt) {
     const raceFinished = this.raceManager.isRaceFinished();
 
-    if (this.raceStarted && !raceFinished) {
+    if (this.raceStarted && !raceFinished && !this.learningPaused) {
+      this._learnTimer += dt;
+      if (this._learnTimer >= 15) {
+        this.learningPaused = true;
+        this.learnPopup.show();
+      }
+    }
+
+    if (this.raceStarted && !raceFinished && !this.learningPaused) {
       for (let i = 0; i < this.cars.length; i++) {
         const car = this.cars[i];
         car.update(dt);

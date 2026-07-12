@@ -18,8 +18,9 @@
 
     #timer {
       position: absolute;
-      top: 10px; right: 16px;
-      font-size: 24px;
+      top: clamp(6px, 1.5vh, 12px);
+      right: clamp(8px, 2vw, 16px);
+      font-size: clamp(16px, 3vw, 24px);
       font-weight: bold;
       font-variant-numeric: tabular-nums;
       text-shadow: 0 0 10px rgba(0,0,0,0.8);
@@ -27,36 +28,38 @@
 
     #lap-counter {
       position: absolute;
-      top: 10px;
+      top: clamp(6px, 1.5vh, 12px);
       left: 50%;
       transform: translateX(-50%);
-      font-size: 18px;
+      font-size: clamp(14px, 2.5vw, 18px);
       font-weight: bold;
       text-shadow: 0 0 10px rgba(0,0,0,0.8);
     }
 
     #positions {
       position: absolute;
-      top: 60px; left: 16px;
-      font-size: 14px;
+      top: clamp(44px, 8vh, 64px);
+      left: clamp(8px, 2vw, 16px);
+      font-size: clamp(12px, 2vw, 14px);
       line-height: 1.6;
       text-shadow: 0 0 8px rgba(0,0,0,0.8);
     }
     #positions .pos-entry {
-      display: flex; align-items: center; gap: 8px;
+      display: flex; align-items: center; gap: 6px;
     }
     #positions .pos-number {
       display: inline-block;
-      width: 22px; height: 22px;
+      width: clamp(18px, 3vw, 22px);
+      height: clamp(18px, 3vw, 22px);
       text-align: center;
-      line-height: 22px;
+      line-height: clamp(18px, 3vw, 22px);
       border-radius: 50%;
       font-weight: bold;
-      font-size: 13px;
+      font-size: clamp(10px, 1.8vw, 13px);
       color: #fff;
     }
     #positions .pos-name { font-weight: 500; }
-    #positions .pos-laps { font-size: 13px; opacity: 0.7; margin-left: auto; }
+    #positions .pos-laps { font-size: clamp(10px, 1.8vw, 13px); opacity: 0.7; margin-left: auto; }
     .pos-1 .pos-number { background: #FFD700; color: #000; }
     .pos-2 .pos-number { background: #C0C0C0; color: #000; }
     .pos-3 .pos-number { background: #CD7F32; color: #000; }
@@ -64,24 +67,27 @@
 
     #controls-hint {
       position: absolute;
-      bottom: 100px; left: 50%;
+      bottom: clamp(80px, 18vh, 110px);
+      left: 50%;
       transform: translateX(-50%);
-      font-size: 14px;
+      font-size: clamp(11px, 2vw, 14px);
       opacity: 0.4;
       text-shadow: 0 0 8px rgba(0,0,0,0.8);
       pointer-events: none;
       z-index: 5;
+      white-space: nowrap;
     }
 
     #race-message {
       position: absolute;
       top: 40%; left: 50%;
       transform: translate(-50%, -50%);
-      font-size: 36px;
+      font-size: clamp(28px, 6vw, 48px);
       font-weight: bold;
       text-shadow: 0 0 20px rgba(0,0,0,0.9);
       opacity: 0;
       transition: opacity 0.5s;
+      white-space: nowrap;
     }
     #race-message.show { opacity: 1; }
 
@@ -95,25 +101,27 @@
       background: rgba(0,0,0,0.85);
       z-index: 10;
       color: #fff;
+      padding: 20px;
     }
     #lap-selector h1 {
-      font-size: 48px;
-      margin-bottom: 12px;
+      font-size: clamp(28px, 6vw, 48px);
+      margin-bottom: clamp(8px, 2vh, 12px);
       text-shadow: 0 0 20px rgba(0,0,0,0.9);
+      text-align: center;
     }
     #lap-selector p {
-      font-size: 18px;
+      font-size: clamp(14px, 2.5vw, 18px);
       opacity: 0.7;
-      margin-bottom: 40px;
+      margin-bottom: clamp(24px, 5vh, 40px);
     }
     #lap-selector .lap-buttons {
       display: flex;
-      gap: 20px;
+      gap: clamp(12px, 3vw, 20px);
     }
     #lap-selector button {
-      font-size: 28px;
+      font-size: clamp(20px, 4vw, 28px);
       font-weight: bold;
-      padding: 20px 48px;
+      padding: clamp(14px, 3vh, 20px) clamp(28px, 6vw, 48px);
       border: 2px solid rgba(255,255,255,0.3);
       border-radius: 12px;
       background: rgba(255,255,255,0.08);
@@ -122,8 +130,8 @@
       transition: all 0.2s;
       font-family: inherit;
     }
-    #lap-selector button:hover {
-      background: rgba(255,255,255,0.18);
+    #lap-selector button:active {
+      background: rgba(255,255,255,0.25);
       border-color: #FFD700;
       transform: scale(1.05);
     }
@@ -132,11 +140,11 @@
     #touch-controls {
       position: absolute;
       bottom: 0; left: 0; width: 100%;
-      height: 160px;
+      height: clamp(90px, 18vmin, 160px);
       display: none;
-      justify-content: space-between;
+      justify-content: space-around;
       align-items: center;
-      padding: 0 20px 20px;
+      padding: 0 clamp(8px, 2vw, 20px) clamp(8px, 2vh, 20px);
       z-index: 5;
       pointer-events: none;
       touch-action: none;
@@ -147,24 +155,24 @@
 
     .tc-group {
       display: flex;
-      gap: 12px;
+      gap: clamp(8px, 2vmin, 12px);
       pointer-events: auto;
     }
     .tc-group-vert {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: clamp(8px, 2vmin, 12px);
       pointer-events: auto;
     }
 
     .tc-btn {
-      width: 80px;
-      height: 80px;
+      width: clamp(52px, 12vmin, 80px);
+      height: clamp(52px, 12vmin, 80px);
       border-radius: 50%;
       border: 2px solid rgba(255,255,255,0.35);
       background: rgba(255,255,255,0.12);
       color: rgba(255,255,255,0.85);
-      font-size: 32px;
+      font-size: clamp(20px, 5vmin, 32px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -186,12 +194,99 @@
     .tc-btn-brake:active,
     .tc-btn-brake.pressed { background: rgba(244, 67, 54, 0.4); }
 
-    .tc-label {
-      font-size: 10px;
+    #learn-popup {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,0.8);
+      z-index: 20;
+      pointer-events: auto;
+    }
+    #learn-popup.hidden { display: none; }
+
+    .learn-box {
+      background: linear-gradient(135deg, #1a237e, #283593);
+      border: 3px solid #FFD700;
+      border-radius: 20px;
+      padding: clamp(24px, 5vw, 48px);
       text-align: center;
-      color: rgba(255,255,255,0.5);
-      margin-top: 2px;
-      letter-spacing: 0.5px;
+      max-width: 420px;
+      width: 90%;
+      box-shadow: 0 0 60px rgba(255, 215, 0, 0.3);
+    }
+    .learn-box h2 {
+      color: #FFD700;
+      font-size: clamp(20px, 4vw, 28px);
+      margin-bottom: 8px;
+    }
+    .learn-box p {
+      color: rgba(255,255,255,0.7);
+      font-size: clamp(13px, 2.5vw, 16px);
+      margin-bottom: 20px;
+    }
+    .learn-question {
+      color: #fff;
+      font-size: clamp(36px, 8vw, 56px);
+      font-weight: bold;
+      margin-bottom: 20px;
+      letter-spacing: 4px;
+    }
+    .learn-input {
+      font-size: clamp(28px, 6vw, 40px);
+      padding: 10px 20px;
+      width: 140px;
+      text-align: center;
+      border: 3px solid rgba(255,255,255,0.3);
+      border-radius: 12px;
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .learn-input:focus {
+      border-color: #FFD700;
+    }
+    .learn-submit {
+      display: block;
+      margin: 16px auto 0;
+      font-size: clamp(18px, 3.5vw, 24px);
+      font-weight: bold;
+      padding: 12px 40px;
+      border: 2px solid #FFD700;
+      border-radius: 12px;
+      background: rgba(255, 215, 0, 0.15);
+      color: #FFD700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+    .learn-submit:active {
+      background: rgba(255, 215, 0, 0.3);
+      transform: scale(0.95);
+    }
+    .learn-feedback {
+      margin-top: 12px;
+      font-size: clamp(16px, 3vw, 22px);
+      font-weight: bold;
+      min-height: 30px;
+    }
+    .learn-correct { color: #4CAF50; }
+    .learn-wrong { color: #f44336; }
+
+    @media (orientation: portrait) and (max-width: 480px) {
+      .tc-btn {
+        width: clamp(48px, 14vmin, 64px);
+        height: clamp(48px, 14vmin, 64px);
+        font-size: clamp(18px, 6vmin, 24px);
+      }
+      #touch-controls {
+        height: clamp(80px, 22vmin, 120px);
+      }
+      .tc-group { gap: clamp(6px, 2vmin, 10px); }
+      .tc-group-vert { gap: clamp(6px, 2vmin, 10px); }
     }
   </style>
 </head>
@@ -223,6 +318,17 @@
     <div class="tc-group-vert">
       <button class="tc-btn tc-btn-gas" id="btn-gas" data-touch="up">▲</button>
       <button class="tc-btn tc-btn-brake" id="btn-brake" data-touch="down">▼</button>
+    </div>
+  </div>
+
+  <div id="learn-popup" class="hidden">
+    <div class="learn-box">
+      <h2>🎓 Учимся считать!</h2>
+      <p>Реши пример, чтобы продолжить гонку</p>
+      <div class="learn-question" id="learn-question">5 + 3 = ?</div>
+      <input class="learn-input" id="learn-answer" type="number" inputmode="numeric" autofocus>
+      <button class="learn-submit" id="learn-submit">Ответить</button>
+      <div class="learn-feedback" id="learn-feedback"></div>
     </div>
   </div>
 
