@@ -7,7 +7,7 @@ export class Fireworks {
     this.active = false;
     this.timer = 0;
     this._burstCount = 0;
-    this.maxBursts = 12;
+    this.maxBursts = 6;
 
     const mat = new THREE.PointsMaterial({
       size: 0.6,
@@ -41,12 +41,12 @@ export class Fireworks {
     const cx = (Math.random() - 0.5) * 80;
     const cz = (Math.random() - 0.5) * 80;
     const hue = Math.random();
-    const count = 40 + Math.floor(Math.random() * 30);
+    const count = 20 + Math.floor(Math.random() * 15);
 
     for (let i = 0; i < count; i++) {
       const theta = Math.random() * Math.PI * 2;
       const phi = Math.random() * Math.PI;
-      const speed = 5 + Math.random() * 15;
+      const speed = 3 + Math.random() * 10;
       const c = new THREE.Color().setHSL(hue + (Math.random() - 0.5) * 0.2, 1, 0.5 + Math.random() * 0.3);
 
       this.particles.push({

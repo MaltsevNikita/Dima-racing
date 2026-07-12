@@ -22,6 +22,7 @@ export class GameLoop {
     this.trees = new Trees(scene, this.track);
 
     this.playerCar = new PlayerCar();
+    this._bindTouchControls();
     const startPt = this.track.getTrackPoint(-0.02);
     const startAngle = Math.atan2(startPt.tangent.z, startPt.tangent.x);
     const playerPos = this.track.getPositionAlongTrack(-0.025, 0);
@@ -62,6 +63,44 @@ export class GameLoop {
 
     document.getElementById('hud').classList.remove('hidden');
     this._startCountdown();
+  }
+
+  _bindTouchControls() {
+    const touchEl = document.getElementById('touch-controls');
+    const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+    if (isTouchDevice) {
+      touchEl.classList.add('active');
+    }
+
+    const btnMap = {
+      'btn-left': 'left',
+      'btn-right': 'right',
+      'btn-gas': 'up',
+      'btn-brake': 'down',
+    };
+
+    const onStart = (key, e) => {
+      e.preventDefault();
+      this.playerCar.setTouch(key, true);
+      const btn = e.currentTarget;
+      btn.classList.add('pressed');
+    };
+    const onEnd = (key, e) => {
+      e.preventDefault();
+      this.playerCar.setTouch(key, false);
+      const btn = e.currentTarget;
+      btn.classList.remove('pressed');
+    };
+
+    for (const [id, key] of Object.entries(btnMap)) {
+      const btn = document.getElementById(id);
+      btn.addEventListener('touchstart', onStart.bind(null, key), { passive: false });
+      btn.addEventListener('touchend', onEnd.bind(null, key), { passive: false });
+      btn.addEventListener('touchcancel', onEnd.bind(null, key), { passive: false });
+      btn.addEventListener('mousedown', onStart.bind(null, key));
+      btn.addEventListener('mouseup', onEnd.bind(null, key));
+      btn.addEventListener('mouseleave', onEnd.bind(null, key));
+    }
   }
 
   _startCountdown() {

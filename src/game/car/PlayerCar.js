@@ -6,7 +6,12 @@ export class PlayerCar extends Car {
     super();
     this.isPlayer = true;
     this.keys = { up: false, down: false, left: false, right: false };
+    this.touch = { up: false, down: false, left: false, right: false };
     this._bindKeys();
+  }
+
+  setTouch(key, pressed) {
+    this.touch[key] = pressed;
   }
 
   _bindKeys() {
@@ -42,9 +47,9 @@ export class PlayerCar extends Car {
   }
 
   update(dt) {
-    this.accelInput = this.keys.up ? 1 : 0;
-    this.brakeInput = this.keys.down ? 1 : 0;
-    this.steerInput = (this.keys.left ? -1 : 0) + (this.keys.right ? 1 : 0);
+    this.accelInput = (this.keys.up || this.touch.up) ? 1 : 0;
+    this.brakeInput = (this.keys.down || this.touch.down) ? 1 : 0;
+    this.steerInput = ((this.keys.left || this.touch.left) ? -1 : 0) + ((this.keys.right || this.touch.right) ? 1 : 0);
     super.update(dt);
   }
 

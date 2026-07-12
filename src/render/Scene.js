@@ -3,7 +3,7 @@ import * as THREE from 'three';
 export function createScene(container) {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x87CEEB);
-  scene.fog = new THREE.Fog(0x87CEEB, 200, 450);
+  scene.fog = new THREE.Fog(0x87CEEB, 150, 400);
 
   const ambient = new THREE.AmbientLight(0x404060, 0.6);
   scene.add(ambient);
@@ -16,12 +16,12 @@ export function createScene(container) {
   fill.position.set(-30, 40, -50);
   scene.add(fill);
 
-  const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.1, 800);
+  const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.1, 400);
   camera.position.set(0, 20, -30);
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: "low-power", failIfMajorPerformanceCaveat: false });
   renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setPixelRatio(1);
   container.appendChild(renderer.domElement);
 
   window.addEventListener('resize', () => {

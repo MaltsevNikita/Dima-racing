@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 
 const ROAD_WIDTH = 16;
-const ROAD_SEGMENTS = 100;
+const ROAD_SEGMENTS = 50;
 const CURB_SPACING = 2.5;
 const CURB_SIZE = 0.6;
 

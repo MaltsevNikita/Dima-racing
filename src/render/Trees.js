@@ -102,7 +102,7 @@ export class Trees {
   }
 
   _placeTrees() {
-    const count = 60;
+    const count = 30;
     const sideOffset = 10 + Math.random() * 4;
 
     for (let i = 0; i < count; i++) {
