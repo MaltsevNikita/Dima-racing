@@ -76,6 +76,8 @@ export class GameLoop {
     if (isTouchDevice) {
       touchEl.classList.add('active');
       hintEl.textContent = 'касайтесь экрана';
+    } else {
+      hintEl.textContent = '↑↓← → — управление';
     }
 
     const btnMap = {
@@ -140,7 +142,9 @@ export class GameLoop {
   _resumeFromLearn() {
     this.learningPaused = false;
     this._learnTimer = 0;
-    document.getElementById('controls-hint').textContent = '↑↓← →  |  коснитесь экрана';
+    const hintEl = document.getElementById('controls-hint');
+    const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+    hintEl.textContent = isTouchDevice ? 'касайтесь экрана' : '↑↓← → — управление';
     this.hud.update(this.raceManager);
   }
 
