@@ -20,15 +20,22 @@ export function createScene(container) {
   camera.position.set(0, 20, -30);
 
   const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: "low-power", failIfMajorPerformanceCaveat: false });
-  renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.setPixelRatio(1);
   container.appendChild(renderer.domElement);
 
-  window.addEventListener('resize', () => {
-    camera.aspect = window.innerWidth / window.innerHeight;
+  function updateSize() {
+    const w = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+    const h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+    camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth, window.innerHeight);
-  });
+    renderer.setSize(w, h);
+  }
+
+  updateSize();
+  window.addEventListener('resize', updateSize);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', updateSize);
+  }
 
   return { scene, camera, renderer };
 }
