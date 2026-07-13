@@ -10,6 +10,8 @@ import { HUD } from '../render/HUD.js';
 import { Fireworks } from '../render/Fireworks.js';
 import { Trees } from '../render/Trees.js';
 import { LearnPopup } from '../render/LearnPopup.js';
+import { animatePoliceLights } from '../render/CarAppearance.js';
+import { NameLabels } from '../render/NameLabels.js';
 
 export class GameLoop {
   constructor(container, totalLaps = 5) {
@@ -55,6 +57,12 @@ export class GameLoop {
     this.hud = new HUD();
     this.fireworks = new Fireworks(scene);
     this.learnPopup = new LearnPopup(() => this._resumeFromLearn());
+    this.nameLabels = new NameLabels(camera, renderer);
+
+    this.nameLabels.add(this.playerCar, 'Dima');
+    for (const ai of this.aiCars) {
+      this.nameLabels.add(ai, ai.name);
+    }
 
     this.lastTime = performance.now();
     this.running = true;
@@ -177,6 +185,7 @@ export class GameLoop {
       }
 
       this.raceManager.update(dt);
+      animatePoliceLights(this.playerCar, performance.now());
     }
 
     if (this.raceManager.isRaceFinished()) {
@@ -188,11 +197,13 @@ export class GameLoop {
     }
 
     this.playerCar.updateCamera(this.camera, dt);
+    this.nameLabels.update();
     this.hud.update(this.raceManager);
   }
 
   stop() {
     this.running = false;
     this.playerCar.destroy();
+    this.nameLabels.destroy();
   }
 }
