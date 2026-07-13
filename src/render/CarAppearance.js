@@ -90,26 +90,26 @@ export class CarAppearance {
 
     car._policeLights = [];
 
-    for (const zOff of [-0.35, -0.05]) {
+    for (const xOff of [-0.3, -0.1]) {
       const mat = new THREE.MeshLambertMaterial({
         color: 0xff0000,
         emissive: 0xff0000,
         emissiveIntensity: 1,
       });
-      const mesh = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.18, 0.25), mat);
-      mesh.position.set(0, 1.22, -0.2 + zOff);
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.18, 0.25), mat);
+      mesh.position.set(xOff, 1.22, -0.2);
       group.add(mesh);
       car._policeLights.push({ mesh, type: 'red' });
     }
 
-    for (const zOff of [0.05, 0.35]) {
+    for (const xOff of [0.1, 0.3]) {
       const mat = new THREE.MeshLambertMaterial({
         color: 0x0044ff,
         emissive: 0x0044ff,
         emissiveIntensity: 1,
       });
-      const mesh = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.18, 0.25), mat);
-      mesh.position.set(0, 1.22, -0.2 + zOff);
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.18, 0.25), mat);
+      mesh.position.set(xOff, 1.22, -0.2);
       group.add(mesh);
       car._policeLights.push({ mesh, type: 'blue' });
     }
