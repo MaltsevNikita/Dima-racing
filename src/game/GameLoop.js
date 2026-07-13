@@ -12,6 +12,7 @@ import { Trees } from '../render/Trees.js';
 import { LearnPopup } from '../render/LearnPopup.js';
 import { animatePoliceLights } from '../render/CarAppearance.js';
 import { NameLabels } from '../render/NameLabels.js';
+import { EngineSound } from '../render/EngineSound.js';
 
 export class GameLoop {
   constructor(container, totalLaps = 5) {
@@ -58,6 +59,7 @@ export class GameLoop {
     this.fireworks = new Fireworks(scene);
     this.learnPopup = new LearnPopup(() => this._resumeFromLearn());
     this.nameLabels = new NameLabels(camera, renderer);
+    this.engineSound = new EngineSound();
 
     this.nameLabels.add(this.playerCar, 'Dima');
     for (const ai of this.aiCars) {
@@ -127,6 +129,7 @@ export class GameLoop {
       this.hud.showCountdown('GO!');
       this.raceManager.start();
       this.raceStarted = true;
+      this.engineSound.start();
     }, 3000);
   }
 
@@ -154,6 +157,7 @@ export class GameLoop {
     const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
     hintEl.textContent = isTouchDevice ? 'касайтесь экрана' : '↑↓← → — управление';
     this.hud.update(this.raceManager);
+    this.engineSound.unmute();
   }
 
   _update(dt) {
@@ -164,6 +168,7 @@ export class GameLoop {
       if (this._learnTimer >= 15) {
         this.learningPaused = true;
         this.learnPopup.show();
+        this.engineSound.mute();
       }
     }
 
@@ -199,11 +204,15 @@ export class GameLoop {
     this.playerCar.updateCamera(this.camera, dt);
     this.nameLabels.update();
     this.hud.update(this.raceManager);
+    if (this.raceStarted && !this.learningPaused) {
+      this.engineSound.update(this.playerCar.velocity, this.playerCar.maxSpeed);
+    }
   }
 
   stop() {
     this.running = false;
     this.playerCar.destroy();
     this.nameLabels.destroy();
+    this.engineSound.stop();
   }
 }
