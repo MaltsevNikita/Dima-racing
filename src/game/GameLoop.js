@@ -76,7 +76,17 @@ export class GameLoop {
     this._lastConstrained = new Array(this.cars.length).fill(false);
 
     document.getElementById('hud').classList.remove('hidden');
+    this._bindKeyboard();
     this._startCountdown();
+  }
+
+  _bindKeyboard() {
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'm' || e.key === 'М') { // Latin and Cyrillic M
+        const muted = this.engineSound.toggleMute();
+        this.hud.setMuted(muted);
+      }
+    });
   }
 
   _bindTouchControls() {

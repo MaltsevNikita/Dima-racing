@@ -4,7 +4,12 @@ export class HUD {
     this.lapCounterEl = document.getElementById('lap-counter');
     this.positionsEl = document.getElementById('positions');
     this.messageEl = document.getElementById('race-message');
+    this.muteIndicatorEl = document.getElementById('mute-indicator');
     this.messageTimeout = null;
+  }
+
+  setMuted(muted) {
+    this.muteIndicatorEl.textContent = muted ? '🔇' : '🔊';
   }
 
   update(raceManager) {

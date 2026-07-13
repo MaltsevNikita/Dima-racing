@@ -6,6 +6,7 @@ export class EngineSound {
     this.gain = null;
     this.filter = null;
     this.running = false;
+    this._muted = false;
   }
 
   start() {
@@ -50,7 +51,17 @@ export class EngineSound {
 
     this.osc1.frequency.setTargetAtTime(pitch, this.ctx.currentTime, 0.1);
     this.osc2.frequency.setTargetAtTime(pitch * 1.5, this.ctx.currentTime, 0.1);
-    this.gain.gain.setTargetAtTime(vol, this.ctx.currentTime, 0.1);
+    if (!this._muted) {
+      this.gain.gain.setTargetAtTime(vol, this.ctx.currentTime, 0.1);
+    }
+  }
+
+  toggleMute() {
+    this._muted = !this._muted;
+    if (this._muted) {
+      this.mute();
+    }
+    return this._muted;
   }
 
   mute() {
