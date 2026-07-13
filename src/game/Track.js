@@ -97,7 +97,7 @@ export class Track {
     if (absOffset > halfWidth) {
       if (!lastConstrained) {
         if (car.isPlayer && car._collisionCooldown <= 0) {
-          car.applyCollision(0.89);
+          car.applyCollision(0.1);
         }
       }
       const { pos, tangent, normal } = this.getTrackPoint(progress);
