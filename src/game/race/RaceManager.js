@@ -1,11 +1,12 @@
 import { StartFinish } from './StartFinish.js';
 
 export class RaceManager {
-  constructor(track, cars, totalLaps = 5) {
+  constructor(track, cars, totalLaps = 5, playerName = 'Dima') {
     this.track = track;
     this.cars = cars;
     this.startFinish = new StartFinish(track);
     this.totalLaps = totalLaps;
+    this.playerName = playerName;
     this.raceState = 'ready';
     this.elapsed = 0;
     this.finishOrder = [];
@@ -49,7 +50,7 @@ export class RaceManager {
 
   getWinnerName() {
     if (!this.winner) return '';
-    return this.winner.isPlayer ? 'Dima' : (this.winner.name || this.winner.id);
+    return this.winner.isPlayer ? this.playerName : (this.winner.name || this.winner.id);
   }
 
   _updatePositions() {

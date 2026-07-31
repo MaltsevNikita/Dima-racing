@@ -15,7 +15,9 @@ import { NameLabels } from '../render/NameLabels.js';
 import { EngineSound } from '../render/EngineSound.js';
 
 export class GameLoop {
-  constructor(container, totalLaps = 5) {
+  constructor(container, totalLaps = 5, options = {}) {
+    const playerName = options.playerName || 'Dima';
+    this.learnDelay = options.learnDelay || 15;
     const { scene, camera, renderer } = createScene(container);
     this.scene = scene;
     this.camera = camera;
@@ -54,14 +56,14 @@ export class GameLoop {
       this.scene.add(car.mesh);
     }
 
-    this.raceManager = new RaceManager(this.track, this.cars, totalLaps);
-    this.hud = new HUD();
+    this.raceManager = new RaceManager(this.track, this.cars, totalLaps, playerName);
+    this.hud = new HUD(playerName);
     this.fireworks = new Fireworks(scene);
     this.learnPopup = new LearnPopup(() => this._resumeFromLearn());
     this.nameLabels = new NameLabels(camera, renderer);
     this.engineSound = new EngineSound();
 
-    this.nameLabels.add(this.playerCar, 'Dima');
+    this.nameLabels.add(this.playerCar, playerName);
     for (const ai of this.aiCars) {
       this.nameLabels.add(ai, ai.name);
     }
@@ -175,7 +177,7 @@ export class GameLoop {
 
     if (this.raceStarted && !raceFinished && !this.learningPaused) {
       this._learnTimer += dt;
-      if (this._learnTimer >= 15) {
+      if (this._learnTimer >= this.learnDelay) {
         this.learningPaused = true;
         this.learnPopup.show();
         this.engineSound.mute();

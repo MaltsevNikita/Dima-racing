@@ -1,5 +1,6 @@
 export class HUD {
-  constructor() {
+  constructor(playerName = 'Dima') {
+    this.playerName = playerName;
     this.timerEl = document.getElementById('timer');
     this.lapCounterEl = document.getElementById('lap-counter');
     this.positionsEl = document.getElementById('positions');
@@ -32,7 +33,7 @@ export class HUD {
     for (let i = 0; i < entries.length; i++) {
       const entry = entries[i];
       const car = entry.car;
-      const name = car.isPlayer ? 'Dima' : car.name || car.id;
+      const name = car.isPlayer ? this.playerName : car.name || car.id;
       const laps = entry.laps;
       const cls = `pos-${i + 1}`;
       const total = raceManager.totalLaps;
